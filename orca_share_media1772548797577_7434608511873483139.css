@@ -1,0 +1,216 @@
+/* 1. COLOR VARIABLES */
+:root {
+  --wine: #6F1D1B;
+  --camel: #BB9457;
+  --coffee: #432818;
+  --chocolate: #99582A;
+  --apricot: #FFE6A7;
+  --paper: #fffcf2;
+  --soft-bg: #f5e9c9;
+  --text-main: #2b1a10;
+}
+
+/* 2. GLOBAL STYLES */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth; /* Para smooth ang talon ng links */
+}
+
+body { 
+  font-family: 'Georgia', serif; 
+  background-color: var(--soft-bg); 
+  color: var(--text-main); 
+  line-height: 1.8;
+}
+
+/* 3. NAVIGATION */
+.main-nav { 
+  background: var(--coffee); 
+  display: flex; 
+  justify-content: center; 
+  position: sticky; 
+  top: 0; 
+  z-index: 1000;
+  border-bottom: 3px solid var(--camel);
+}
+
+.main-nav a { 
+  color: var(--apricot); 
+  padding: 15px 12px; 
+  text-decoration: none; 
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.main-nav a:hover { 
+  background: var(--chocolate);
+  color: white;
+}
+
+/* 4. TAB LOGIC (SWITCHER) */
+.tab-content { 
+  display: none !important; 
+  padding: 20px 0; 
+}
+
+/* Default: Show Home */
+#home { display: block !important; }
+
+/* Show targeted section */
+#home:target, 
+#main-content:target, 
+#archives:target, 
+#kartilya:target { 
+  display: block !important; 
+}
+
+/* Hide Home if another section is active */
+:target ~ #home { 
+  display: none !important; 
+}
+
+/* Keep Lesson visible when reading chapters */
+#main-content:has(:target) {
+  display: block !important;
+}
+
+/* 5. HOME PAGE STYLES */
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-card h1 {
+  font-size: 2.2rem;
+  color: var(--wine);
+  text-transform: uppercase;
+}
+
+.tagline {
+  font-size: 1rem;
+  color: var(--chocolate);
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  background: var(--coffee);
+  padding: 15px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 35px;
+}
+
+.stat-item span {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--apricot);
+  display: block;
+}
+
+.stat-item p {
+  font-size: 0.65rem;
+  color: #fff;
+}
+
+.home-image-container img {
+  width: 90%;
+  max-width: 600px;
+  border: 3px solid var(--camel);
+  border-radius: 12px;
+}
+
+.btn-start {
+  display: inline-block;
+  min-width: 250px;
+  margin: 30px auto;
+  padding: 15px 25px;
+  background-color: var(--wine);
+  color: var(--apricot) !important;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* 6. LESSON SUMMARY STYLES (MAIN CONTENT) */
+.container { 
+  max-width: 1000px; 
+  margin: auto; 
+  padding: 20px; 
+  background: var(--paper);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+header { 
+  background: var(--wine); 
+  color: var(--apricot); /* Pinalitan para mabasa */
+  padding: 30px 10px; 
+  text-align: center;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 20px;
+}
+
+.main-layout { 
+  display: flex; 
+  gap: 30px; 
+  align-items: flex-start; 
+}
+
+.sidebar { flex: 1; position: sticky; top: 80px; }
+.content { flex: 3; }
+
+.sidebar h3 { color: var(--wine); border-bottom: 2px solid var(--camel); margin-bottom: 15px; }
+.sidebar ul { list-style: none; }
+.sidebar a { 
+  display: block;
+  color: var(--coffee);
+  padding: 12px 8px;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+}
+.sidebar a:hover { background: var(--camel); color: white; padding-left: 15px; }
+
+/* 7. TABLES (Common Style) */
+.table-container { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th { background: var(--chocolate); color: white; padding: 12px; }
+td { border: 1px solid var(--camel); padding: 12px; font-size: 0.9rem; }
+
+/* 8. ARCHIVES SPECIFIC */
+.archives-table td { text-align: center; }
+.archive-img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 2px solid var(--camel);
+}
+
+/* 9. KARTILYA SPECIFIC */
+.container1 { 
+  max-width: 900px; 
+  margin: 20px auto;
+  padding: 30px; 
+  background: var(--paper);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.container1 p { margin-bottom: 15px; text-align: justify; }
+
+/* 10. RESPONSIVE / MOBILE FIXES */
+@media (max-width: 768px) {
+  .main-layout { flex-direction: column; }
+  .sidebar { width: 100%; position: static; }
+  .container { width: 95%; }
+  .hero-card h1 { font-size: 1.8rem; }
+}
